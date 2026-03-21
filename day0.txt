@@ -1,0 +1,71 @@
+-----------------Foundation----------------------------
+
+We want to understand what each tool actually does in real life.
+
+before diving in, let's understand the big picture of a backend system.
+
+                            You (Developer)
+                               ↓
+                            Write Code (Java)
+                               ↓
+                            Use IDE (IntelliJ)
+                               ↓
+                            Run with JDK
+                               ↓
+                            Manage code with Git
+                               ↓
+                            Upload to GitHub
+                               ↓
+                            Server runs your code
+
+Java : Java is a programming language + platform used to build backend systems.
+
+JDK: Java development kit, It contains -
+                        Compiler (Converts code in machine language)
+                        JVM ( Java virtual machine which runs code)
+                        Libraries
+
+
+Java is Scalable, secure and stable language.
+
+History of Java:
+
+Before Java 8 : very verbose, too much boilerplate.
+
+Java 8 (2014) :
+Lambda expressions was introduced - Instead of writing full functions, write inline.
+    For Example:
+        Old way:
+            for (int i = 0; i < list.size(); i++){
+                System.out.println(list.get(i));
+            }
+        Java 8:
+            list.forEach(x -> System.out.println(x));
+
+Streams API: Pipeline for data processing.
+    for Example:
+        list.stream()
+            .filter(x -> x > 10)
+            .sorted()
+            .forEach(System.out::println);
+
+
+Java 17 : Stability + performance
+
+Java 21:
+Virtual Threads: before java 21, if there are 10000 users which hits server then 10000 threads were created which leads to memory explosion.
+    with virtual threads  - Lightweight , can handle massive concurrency.
+
+
+Git : Tracking changes, compare versions, Go back anytime.
+    Git Flow:
+        git init : start tracking history
+        git add . : select files for saving
+        git commit -m "message" :
+        git push : upload to cloud.
+
+Github : stores code online, collaborate with others
+
+Terminal: direct communication with OS, faster than UI.
+    Commands :
+        pwd, ls, cd folder, mkdir folder, rm file
