@@ -1,0 +1,69 @@
+-How Java runs:
+
+    .java -> compiled -> .class (bytecode) -> jvm -> machine code
+
+In C++ : compiled directly -> machine dependent
+In Java : runs on JVM -> platform independent - slower than c++ - memory managed automatically (Garbage collector)
+
+Java basics vs c++
+
+concept                      c++                                  Java
+Memory management            Manual                                Automatic (Garbage collector)
+Pointers                     Explicit                              No pointers (reference instead)
+multiple inheritance         Allowed (classes)                     Not allowed (interfaces used instead)
+compilation                  to machine code                       to bytecode
+
+
+-Structure of Java program
+
+    public class Main{
+        public static void main (String[] args){
+            System.out.println("Hello");
+        }
+    }
+
+   Java is class based, everything must be inside a class. File name = class name
+   public static void main (String[] args)
+        public : JVM needs access, accessible from everywhere
+        static : No object needed to call it
+        void : no return
+        String[] args : Command line arguments
+
+
+-Data Types:
+
+Primitive Types (stored in stack)
+
+byte : 1 byte
+short : 2 bytes
+int : 4 bytes
+long : 8 bytes
+float : 4 bytes
+double : 8 bytes
+char : 2 bytes
+boolean : JVM dependent
+
+Reference Types:
+String - it's an object, stored in heap.
+Arrays - It stores primitive but itself is an object
+Classes (Custom Types)
+Wrapper classes : used in collections
+Interfaces : define behavior, not implementation
+Enums : fixed set of constants. ex: enum Day{MON,TUE,WED}
+
+-Type Casting : converting one data type into another
+    Implicit (safe) : int -> double
+    Explicit (unsafe) : double -> int (decimal part lost)
+
+- Why java is strict?
+    Java does not automatically convert larger to smaller as it might lose data or can cause overflow
+
+Reference type vs Primitive
+
+Feature                              Primitive                                       Reference
+syntax                               int a = 10;                                      string s = "Hello";
+stored                               Stack                                           Heap
+value                                Actual value                                    Address/ Reference
+Speed                                Faster                                          Slightly slower
+Null                                 no                                              yes
+Methods                              no                                              yes

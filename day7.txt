@@ -1,0 +1,153 @@
+OOPs: Object oriented programming
+- It's a way to design programs using
+    objects (real world entities)
+    Classes (blueprints) : define properties
+
+Example:
+class Student{
+    int age;
+    String name;
+}
+
+Student s1 = new Student();
+s1.age = 20;
+s1.name = "Dhara";
+
+Memory:
+    Stack        Heap
+    s1 ---->     Student Object
+                 age = 20
+                 name = 'Dhara'
+
+Constructor: Special method to initialize object
+
+Default Constructor : provided by java
+    Example:
+    class Student{
+        int age;
+    }
+
+Parameterized constructor:
+    Example:
+    class Student{
+        int age;
+
+        Student(int a){
+            age = a;
+        }
+    }
+    Student s1 = new Student(20);
+
+Constructor has no return type, same name as class
+
+This Keyword: To refer to current object
+
+Example:
+    class Student{
+        int age;
+
+        Student(int age){
+            this.age = age;
+        }
+    }
+
+4 Pillar of OOPs:
+    1. Encapsulation: Wrapping data + methods together and restricting access.
+                    : To hide internal data and allow access only through controlled methods.
+                    : Controlling how data is accessed and modified.
+                    Think of bank account: cannot directly modify balance, must use deposit(), withdraw()
+        : without Encapsulation
+            Anyone can set wrong values - no control
+            class Student{
+                public int age;
+            }
+            Student s = new Student();
+            s.age = -10; //invalid but allowed
+        : with Encapsulation:
+            class Student{
+                private int age;
+
+                public void setAge(int age){
+                    if(age > 0){
+                        this.age = age;
+                    }
+                }
+
+                public int getAge(){
+                    return age;
+                }
+            }
+            Student s = new Student();
+            s.setAge(20); //valid
+            s.out(s.getage()); //20
+            s.age = -10; // error (private)
+
+        Key components:
+            private Variables (data hiding)
+            public getter/setter methods
+        - Encapsulation gives flexibility to change logic without affecting users
+
+
+    2. Inheritance: one class inherits properties of another. Reuse code
+        Example:
+            class Animal{
+                void eat(){
+                    s.out("eating");
+                }
+            }
+            class Dog extends Animal{
+                void bark(){
+                    s.out("barking");
+                }
+            }
+
+            Dog d = new Dog();
+            d.eat();
+            d.bark();
+
+        Keywords:
+            extends : used to inherit
+            super: refers to parent class
+        Types:
+            1. Single : A-> B
+            2. Multilevel: A->B->C
+            3. Multiple Inheritance A   B
+                                     \ /
+                                      C
+                (not allowed with classes, achieved using interfaces)
+            4. Hierarchical Inheritance:      A
+                                            /   \
+                                           B     C
+
+        Method overriding: Allowed, runtime decided dynamic method dispatch
+            class Animal{
+                void sound(){
+                    s.out("sound");
+                }
+            }
+
+            class Dog extends Animal{
+                void sound(){
+                    s.out("bark");
+                }
+            }
+
+            Animal a = new Dog();
+            a.sound(); //Bark
+
+        - parent constructor runs fast so output : Parent constructor then child constructor
+        - constructor is not inherited but parent constructor is called.
+        Access modifiers in inheritance:
+            private -- no
+            default -- depends on package
+            protected -- yes
+            public -- yes
+        final keyword : cannot be inherited, cannot be overriden
+        Inheritance represents Is-A relationship.
+
+        Inheritance : IS-A relationship (dog is a animal), tight coupled (if parent breaks, child breaks)
+        Composition: HAS-A relationship (car has a engine), loose coupling, more flexibility, high reuse, runtime change possible
+                    : Modern design principle favors composition over inheritance.
+
+
+    3. Polymorphism:

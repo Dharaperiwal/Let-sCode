@@ -1,0 +1,67 @@
+Strings:
+String is an object that represents a sequence of characters.
+String is a class, stored in heap not stack
+
+String pool concept :
+    String a = "Java";
+    String b = "Java";
+
+    both point to same object
+
+    String c = new String("Java");
+    Creates new object outside pool.
+String can not be changed once created.
+    String s = "Hello";
+    s.concat(" World");
+    s.out(s); // Hello
+
+    s = s.concat(" World"); // Hello World
+
+why Immutable?
+- security: used in file paths, URLs, DB connections.
+- performance: String pool reuse
+- Thread Safety: multi threading
+
+Important methods:
+
+s.length(), s.charAt(i), s.substring(start, end)
+s.equals(), s.equalsIgnoreCase()
+s.indexOf("a"), s.contains("ab")
+s.toUpperCase(), s.toLowerCase(), s.trim(), s.replace("","")
+String[] parts = s.split(" ");
+
+
+StringBuilder vs StringBuffer vs String
+String: Immutable, slow in loops
+StringBuilder: Mutable, Fast, Not thread-safe
+StringBuffer: Mutable, Thread-safe(methods are synchronized), slower
+
+Real backend use cases:
+    Api handling : String json = requestBody;
+    Parsing: String[] parts = input.split(",");
+    Validation: if(email.contains("@"));
+    Logging:
+
+
+String Interning : storing only one copy of identical strings in special memory area called string pool.
+                    it saves memory + improve performance.
+    String s1 = new String("Java");
+    String s2 = s1.intern();
+
+
+Performance issue:
+    Bad code:
+        String s = "";
+
+        for (int i = 0; i < 1000; i++) {
+            s += i; // new object every time 😵
+        }
+
+    Fix:
+        StringBuilder sb = new StringBuilder();
+
+        for (int i = 0; i < 1000; i++) {
+            sb.append(i);
+        }
+
+

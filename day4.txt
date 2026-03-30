@@ -1,0 +1,80 @@
+Arrays:
+- array is fixed size, indexed collection of elements of same type.
+    int arr[] = {1,2,3,4};
+- Memory model:
+    int arr[] = new int[3];
+
+    stack              Heap
+    arr   ------->     [0][0][0]
+    arr -> reference (stack)
+    actual array -> heap
+    elements initialized to default values
+    default values( int - 0, boolean - false, object - null)
+
+- Declaration and initialization
+
+    1. int[] arr = new int[5];
+    2. int[] arr = {1,2,3};
+    3. int arr[] = new int[5]; // not prefered because In Java, the type is “array of int”, not “int variable with array”
+
+Pass by Value:
+    void modify(int[] arr){
+        arr[0] = 100;
+    }
+    original array changes
+
+2D Arrays:
+    int[][]mat = new int[3][3];
+
+Jagged Arrays:
+    int [][]arr = new int[3][];
+    arr[0] = new int[2];
+    arr[1] = new int[4];
+    rows of different sizes.
+
+    // uses : dynamic data structure
+            : Sparse Matrices
+            : Graph adjacency lists
+
+
+Arrays utility class:
+
+    import java.util.Arrays;
+ -sort: Arrays.sort(arr);
+ -print: s.out(Arrays.toString(arr));
+ -compare: Arrays.equals(a,b);
+ -Binary search: Arrays.binarySearch(arr,key);
+
+
+Shallow copy:
+    int[] a = {1,2,3};
+    int[] b = a;
+
+    // both refers to same array,
+
+Deep copy: new memory
+    int[] b = Arrays.copyOf(a, a.length);
+
+
+Time complexity:
+    Access: O(1)
+    Search, insert, delete : O(n)
+
+Memory layout : Contiguous - cache friendly, faster access
+Immutable length : can't resize
+
+
+Array vs ArrayList:
+| Feature | Array              | ArrayList       |
+| ------- | ------------------ | --------------- |
+| Size    | Fixed              | Dynamic         |
+| Speed   | Faster             | Slightly slower |
+| Type    | primitives allowed | only objects    |
+
+
+Backend use cases:
+ caches, frequency count, sliding window, DP
+
+ArrayStoreException: storing wrong type due to covariance
+
+

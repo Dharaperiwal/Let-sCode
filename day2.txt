@@ -1,0 +1,135 @@
+Wrapper Classes:
+
+These are object representation of primitive data types.
+- primitive is just a raw value. Wrapper class is an object that contains that value.
+
+Example:
+
+Primitive: int a = 10;
+    10 is stored directly, no extra features, it's just a number.
+Wrapper: Integer b = 10;
+    b is not just a number, it's an object of class Integer. That object contains value 10.
+
+Primitive         Wrapper class
+int               Integer
+char              Character
+double            Double
+boolean           Boolean
+long              Long
+float             Float
+short             Short
+byte              Byte
+
+Why wrap a primitive?
+    Java is object-oriented. some things require objects like collections, generics, APIs, Framework(Spring Boot) etc. and also because objects can do more things.
+    Utility methods(parse, compare)
+    ArrayList<int> list; // Not allowed
+    ArrayList<Integer> list; // Allowed
+
+Autoboxing
+- primitive -> wrapper
+    int a = 10;
+    Integer obj = a; //autoboxing
+    Actually : Integer b = Integer.valueOf(10);
+Unboxing
+- Wrapper -> Primitive
+    Integer obj = 10;
+    int a = obj; //unboxing
+     Actually : int a = obj.intValue();
+
+ArrayList<Integer> list = new ArrayList<>();
+list.add(10); //autoboxing
+int x = list.get(0); //unboxing
+
+Important methods in wrapper classes:
+
+Integer class:
+    Integer.parseInt("123"); // string -> int
+    Integer.valueOf("123"); // string -> Integer
+    Integer.toString(10);   // int -> String
+
+Character class:
+    Character.isDigit('5'); //true
+    Character.isLetter('A'); //true
+    Character.toUppperCase('a') //'A'
+
+Double/Float:
+    Double.parseDouble("10.5");
+
+.parseInt() returns int whereas .valueOf() returns Integer.
+
+Integer Caching:
+
+    Integer a = 100;
+    Integer b = 100;
+
+    System.out.println(a == b); // true
+
+
+    Integer a = 200;
+    Integer b = 200;
+
+    System.out.println(a == b); // False
+
+    because Java caches values from -128 to 127
+    inside this range -> same object reused
+    Outside -> new object is created.
+    so, correct comparison is a.equals(b)
+
+Always use .equals() for wrapper comparison. because ( == ) compares reference, not value.
+
+Null Pointer Exception Trap: “Unboxing a null wrapper causes NullPointerException.”
+    Integer a = null;
+    int b = a; //crash
+
+    Unboxing happens bur null -> int is not possible.
+    Happens when DB returns null
+    Happens in API responses (optional fields)
+    Very common in microservices
+
+        example:
+        Integer count = null;
+
+        if (count > 0) {
+            System.out.println("Valid");
+        }
+        BUG: count > 0 → Java tries to convert Integer → int
+             This is unboxing
+             But count = null →  NullPointerException
+        Fix: if (count != null && count > 0)
+         or: int safeCount = (count != null) ? count : 0;
+
+        example:
+        Boolean isActive = null;
+
+        if (isActive) { // crash
+            System.out.println("Active");
+        }
+
+        BUG: Boolean → boolean (unboxing)
+             null →  NPE
+        Fix: if (Boolean.TRUE.equals(isActive))
+
+        Json Parsing Issue:
+        class Request {
+            Integer amount;
+        }
+        If JSON:
+        {}
+
+        amount = null
+
+        Later:
+
+        int x = request.amount; // crash
+        Fix: if (request.amount != null)
+
+“Avoid wrappers in performance-critical loops due to boxing overhead.”
+
+Wrapper Immutability:
+    Integer a = 10;
+    a = a+1;
+    -> new object is created. because wrapper classes are immutable(like strings)
+
+
+

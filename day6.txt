@@ -1,0 +1,45 @@
+Functions/Method:
+-block of code inside a class that performs specific tasks.
+syntax:
+    returnType methodName(parameters){
+        //logic
+        return value;
+    }
+
+  Example:
+    class Main{
+        static int add(int a, int b){
+            return a+ b;
+        }
+        public static void main(String[] args){
+            int res = add(2,3);
+            s.out(res);
+        }
+    }
+
+
+Types of methods:
+    1. No parameter, no return
+        static void greet(){
+            s.out("hello");
+        }
+    2. Parameters, no return
+        static void printSum(int a, int b){
+            s.out(a+b);
+        }
+    3. Parameters + return (covered)
+    4. No parameters + return
+        static int getNumber(){
+            return 10;
+        }
+
+Static method: called without object
+Non static: belongs to object
+
+Variable arguments:
+         static int sum(int... nums) {
+             int total = 0;
+             for (int n : nums) total += n;
+             return total;
+         }
+
